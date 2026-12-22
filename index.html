@@ -7,9 +7,16 @@
 <meta name="description" content="Internalize is a free, native macOS PDF reader where the AI reads the document itself, cites the page, and runs on your own ChatGPT, Claude or Google AI plan, through Codex, Claude Code or Google's Antigravity CLI. No API key needed, no subscription, no servers." />
 <meta property="og:title" content="Internalize. Don't just read." />
 <meta property="og:description" content="Free, native macOS AI PDF reader. Runs on your own ChatGPT, Claude or Google AI plan. No API key needed." />
-<meta property="og:image" content="https://getinternalize.com/icon.png" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://getinternalize.com/" />
+<meta property="og:image" content="https://getinternalize.com/share.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Don't just read. Internalize. Over Vermeer's The Astronomer." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://getinternalize.com/" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -19,7 +26,7 @@
     --paper-2: #ebe7de;
     --ink: #121110;
     --ink-2: #4a4641;
-    --ink-3: #8a847c;
+    --ink-3: #6f6961;
     --line: rgba(18, 17, 16, 0.12);
     --night: #0d0c0b;      /* the black sections */
     --night-2: #171512;
@@ -84,15 +91,16 @@
   .hero {
     position: relative; min-height: 100svh; display: flex; align-items: flex-end;
     color: var(--chalk);
-    background: var(--night-2) url("astronomer.jpg") center 30% / cover no-repeat;
+    background: var(--night-2);
   }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
   .hero::before {
-    content: ""; position: absolute; inset: 0;
+    content: ""; position: absolute; inset: 0; z-index: 1;
     background:
       linear-gradient(180deg, rgba(13,12,11,0.35) 0%, rgba(13,12,11,0.0) 30%, rgba(13,12,11,0.55) 75%, rgba(13,12,11,0.85) 100%),
       linear-gradient(90deg, rgba(13,12,11,0.55) 0%, rgba(13,12,11,0.05) 60%);
   }
-  .hero .wrap { position: relative; padding-bottom: clamp(40px, 7vh, 88px); padding-top: 140px; width: 100%; }
+  .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(40px, 7vh, 88px); padding-top: 140px; width: 100%; }
   .hero .display { max-width: 12ch; }
   .hero .sub { margin-top: 28px; font-size: clamp(17px, 1.5vw, 21px); max-width: 40ch; color: rgba(244,241,234,0.86); line-height: 1.4; }
   .hero .cta { display: flex; gap: 14px; align-items: center; margin-top: 34px; flex-wrap: wrap; }
@@ -105,12 +113,8 @@
   /* ── Sections ───────────────────────────────────── */
   section { padding: clamp(80px, 11vw, 160px) 0; }
   .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: end; }
-  .shot {
-    border-radius: 14px; overflow: hidden; margin-top: clamp(40px, 6vw, 88px);
-    box-shadow: 0 30px 80px rgba(18,17,16,0.18), 0 2px 0 rgba(255,255,255,0.4) inset;
-    border: 1px solid var(--line); background: var(--paper-2);
-  }
-  .on-night .shot { box-shadow: 0 30px 80px rgba(0,0,0,0.6); border-color: rgba(244,241,234,0.08); }
+  /* The app's own window, cut out of its picture: nothing around it but the page. */
+  .shot { width: 100%; height: auto; margin-top: clamp(36px, 5vw, 64px); border-radius: clamp(9px, 1.4vw, 17px); box-shadow: 0 0 0 1px rgba(18,17,16,0.5), 0 40px 90px rgba(18,17,16,0.32); }
 
   .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px, 4vw, 56px); row-gap: clamp(40px, 5vw, 72px); margin-top: clamp(48px, 7vw, 96px); }
   .feature { border-top: 1px solid rgba(244,241,234,0.14); padding-top: 26px; }
@@ -118,78 +122,129 @@
   .feature p { color: var(--chalk-2); font-size: 16px; line-height: 1.5; max-width: 34ch; }
   .feature p code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
 
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 6vw, 80px); }
-  .step { border-top: 1px solid var(--line); padding-top: 22px; }
-  .step .n { font-size: 13px; color: var(--ink-3); margin-bottom: 16px; }
-  .step h4 { font-weight: 500; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; text-transform: lowercase; }
-  .step p { color: var(--ink-2); font-size: 16px; line-height: 1.5; }
-  .step a { border-bottom: 1px solid var(--line); }
+  .plans { width: 100%; border-collapse: collapse; margin-top: clamp(36px, 5vw, 64px); text-align: left; }
+  .plans thead th { font-size: 13px; letter-spacing: 0.02em; color: var(--ink-3); font-weight: 400; text-align: left; padding-bottom: 14px; }
+  .plans tbody tr { border-top: 1px solid var(--line); } .plans tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .plans tbody th { font-size: clamp(28px, 3vw, 42px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; width: 30%; padding: 21px 24px 23px 0; }
+  .plans td { font-size: 17px; line-height: 1.45; color: var(--ink-2); padding: 21px 32px 23px 0; vertical-align: middle; width: 32%; }
+  .plans td:last-child { width: 38%; padding-right: 0; } .plans td b { font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .plans a { border-bottom: 1px solid rgba(18,17,16,0.3); } .plans a:hover { border-color: var(--ink); }
+  .then { margin-top: 30px; max-width: 74ch; }
 
-  /* ── Demo: a question, read before it's answered ── */
-  .demo-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: clamp(40px, 6vw, 80px); }
-  .demo {
-    position: relative; border-radius: 16px; padding: 22px 22px 26px; min-height: 340px;
-    background: #1e1612; border: 1px solid rgba(244,241,234,0.1);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.5); font-size: 15px; line-height: 1.45;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: var(--chalk); overflow: hidden;
+  /* ── The demo: a line selected, explained, and followed to its page ─────────
+     Drawn, not filmed: it stays sharp at any size and weighs nothing. The colours, words and
+     behaviour are the app's. Without the script, or with Reduce Motion, it shows the end. */
+  .demo { margin: clamp(36px, 5vw, 64px) 0 0; position: relative; scroll-margin-top: max(28px, calc(50svh - 372px)); }
+  .win {
+    --win: #1e1612; --chrome: #29201b; --accent: #db7b45; --quiet: #a89a8e; --rule: rgba(255,255,255,0.08);
+    position: relative; overflow: hidden; border-radius: 17px; background: var(--win); color: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 0 0 1px rgba(18,17,16,0.5), 0 40px 90px rgba(18,17,16,0.32);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.45;
+    display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); grid-template-rows: 54px 40px minmax(0, 1fr); height: clamp(560px, 58vw, 720px);
+    user-select: none; -webkit-user-select: none; cursor: default;
   }
-  .demo .q {
-    margin-left: auto; width: fit-content; max-width: 78%; padding: 9px 13px; border-radius: 12px;
-    background: rgba(219, 123, 69, 0.20); border: 1px solid rgba(219,123,69,0.32);
-  }
-  .demo .steps { margin-top: 18px; display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 13.5px; color: var(--chalk-2); }
-  .demo .step { display: flex; align-items: center; gap: 8px; border-top: 0; padding-top: 0; }
-  .demo .step svg { width: 13px; height: 13px; flex-shrink: 0; opacity: .8; }
-  .demo .step .dots::after { content: "…"; }
-  .demo .fold { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13.5px; color: var(--chalk-2); }
-  .demo .fold svg { width: 13px; height: 13px; opacity: .8; }
-  .demo .fold .chev { font-size: 11px; opacity: .7; }
-  .demo .a { margin-top: 12px; color: var(--chalk); }
-  .demo .a p + p { margin-top: 8px; }
-  .demo .a .pg { color: #db7b45; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  .demo .a b { font-weight: 600; }
-  .demo .bar { position: absolute; left: 22px; right: 22px; bottom: 12px; font-size: 12px; color: rgba(244,241,234,0.45); display: flex; align-items: center; gap: 6px; }
-  .demo .bar .ring { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(244,241,234,0.25); border-top-color: #db7b45; }
+  .win svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .win .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(90deg, var(--win) 58.6%, var(--chrome) 58.6%); }
+  .win .lights { display: flex; gap: 8px; margin-right: 6px; }
+  .win .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ec6a5e; }
+  .win .lights i:nth-child(2) { background: #f4bf4f; } .win .lights i:nth-child(3) { background: #61c554; }
+  .win .group { display: flex; align-items: center; gap: 14px; height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.16); font-size: 13.5px; font-weight: 500; }
+  .win .group svg { width: 17px; height: 17px; }
+  .win .group .folder { fill: var(--accent); stroke: var(--accent); }
+  .win .group span { display: flex; align-items: center; gap: 7px; }
+  .win .mode { margin-left: auto; padding: 0 5px; gap: 2px; } .win .mode span { padding: 5px 9px; border-radius: 14px; }
+  .win .mode span:first-child { background: rgba(255,255,255,0.12); }
+  .win .right { margin-left: auto; }
+  .win .tabs, .win .head { display: flex; align-items: center; padding: 0 12px; background: var(--chrome); border-bottom: 1px solid var(--rule); min-width: 0; }
+  .win .tab { font-size: 13px; padding: 4px 12px; border-radius: 13px; background: rgba(219,123,69,0.16); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .head { border-left: 1px solid var(--rule); font-size: 14px; font-weight: 600; gap: 14px; }
+  .win .head b { font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .head svg { width: 16px; height: 16px; opacity: .75; flex-shrink: 0; }
 
-  /* One shared 16 s timeline; each element's keyframes place it on it, so the whole
-     scene restarts together. Question at 0.6 s, the two steps at 1.8 s and 3.8 s, the
-     fold and the answer from 5.6 s, everything gone at 13.4 s. */
-  .demo .q, .demo .step, .demo .fold, .demo .a p { opacity: 0; }
-  .demo .q     { animation: demo-q 16s ease infinite; }
-  .demo .s1    { animation: demo-s1 16s ease infinite; }
-  .demo .s2    { animation: demo-s2 16s ease infinite; }
-  .demo .steps { animation: demo-steps 16s step-end infinite; }
-  .demo .fold  { animation: demo-fold 16s ease infinite; }
-  .demo .a .l1 { animation: demo-l1 16s ease infinite; }
-  .demo .a .l2 { animation: demo-l2 16s ease infinite; }
-  @keyframes demo-q    { 0%, 3.7% { opacity: 0; transform: translateY(6px); } 6% { opacity: 1; transform: none; } 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
-  @keyframes demo-s1   { 0%, 11% { opacity: 0; transform: translateY(4px); } 13% { opacity: 1; transform: none; } 33% { opacity: 1; } 35%, 100% { opacity: 0; } }
-  @keyframes demo-s2   { 0%, 23.5% { opacity: 0; transform: translateY(4px); } 25.5% { opacity: 1; transform: none; } 33% { opacity: 1; } 35%, 100% { opacity: 0; } }
-  @keyframes demo-steps { 0%, 35% { height: auto; margin-top: 18px; } 35.1%, 100% { height: 0; margin-top: 0; overflow: hidden; } }
-  @keyframes demo-fold { 0%, 35% { opacity: 0; } 38% { opacity: 1; } 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
-  @keyframes demo-l1   { 0%, 38.5% { opacity: 0; transform: translateY(6px); } 41% { opacity: 1; transform: none; } 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
-  @keyframes demo-l2   { 0%, 46% { opacity: 0; transform: translateY(6px); } 48.5% { opacity: 1; transform: none; } 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .demo .q, .demo .fold, .demo .a p { opacity: 1; animation: none; }
-    .demo .steps { display: none; }
-  }
-  @media (max-width: 900px) { .demo-wrap { grid-template-columns: 1fr; } }
+  /* The page */
+  .win .page { position: relative; overflow: hidden; min-height: 0; }
+  .win .sheets { position: absolute; inset: 0 0 auto; will-change: transform; }
+  .win .sheets.go { transition: transform .75s cubic-bezier(.6, 0, .15, 1); }
+  .sheet { background: #fff; color: #16130f; margin: 0 5px 8px; padding: 46px clamp(24px, 5.2vw, 78px) 60px; font: 400 clamp(14px, 1.18vw, 16.5px)/1.52 Charter, "Iowan Old Style", "Bitstream Charter", Georgia, serif; text-align: justify; hyphens: auto; position: relative; }
+  .sheet h4 { font-size: 1.42em; line-height: 1.25; text-align: center; font-weight: 700; margin: 0 auto 14px; max-width: 24ch; hyphens: none; }
+  .sheet h5 { font-size: 1.12em; font-weight: 700; margin: 24px 0 8px; } .sheet h5 span { margin-right: .7em; }
+  .sheet .by { text-align: center; font-size: .86em; margin-bottom: 18px; } .sheet .by em { display: block; }
+  .sheet .abs { font-size: .86em; margin: 0 7% 4px; }
+  .sheet p + p { text-indent: 1.5em; }
+  .sheet .folio { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: .86em; }
+  .sheet svg { width: 100%; height: auto; margin: 18px 0 6px; stroke: none; font: 500 12.5px Charter, "Iowan Old Style", Georgia, serif; }
+  .sheet .cap { font-size: .86em; margin: 0 5% 18px; }
+  .sheet .between { height: 300px; margin: 14px 0; background: repeating-linear-gradient(#fff 0 13px, #dcd8d2 13px 16px, #fff 16px 24px); }
+  .passage span { background: linear-gradient(#f1bfa3, #f1bfa3) no-repeat 0 50% / 0 100%; padding: .1em 0; }
+  .passage span.on { background-size: 100% 100%; }
+  .cited { border-radius: 2px; background: #f1bfa3; box-shadow: 0 0 0 2px #f1bfa3; transition: background .5s, box-shadow .5s; }
+  .win .strip { position: absolute; left: 0; right: 0; bottom: -1px; height: 34px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: var(--chrome); font-size: 12px; color: var(--quiet); }
+  .win .strip u { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.1); position: relative; }
+  .win .strip u::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--read, 42%); border-radius: 2px; background: rgba(219,123,69,0.6); transition: width .75s cubic-bezier(.6, 0, .15, 1); }
+  .win .pill-over { position: absolute; bottom: 46px; display: flex; align-items: center; gap: 18px; height: 38px; padding: 0 18px; border-radius: 19px; background: rgba(120,112,106,0.94); color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
+  .win .pill-over svg { width: 14px; height: 14px; } .win .pill-over span { display: flex; align-items: center; gap: 6px; }
+  .win .picked { left: 50%; transform: translateX(-50%); } .win .back { left: 14px; padding: 0 14px 0 10px; gap: 5px; height: 32px; }
 
-  /* ── Image break: The Geographer ────────────────── */
+  /* The chat */
+  .win .chat { border-left: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .win .talk { flex: 1; min-height: 0; padding: 18px 18px 0; overflow: hidden; }
+  .win .about { display: inline-flex; max-width: 100%; align-items: center; gap: 7px; font-size: 12.5px; padding: 4px 11px; border-radius: 12px; background: rgba(219,123,69,0.14); margin-bottom: 16px; }
+  .win .about svg { width: 12px; height: 12px; color: var(--accent); flex-shrink: 0; } .win .about span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .q { margin: 0 0 20px auto; width: fit-content; padding: 8px 13px; border-radius: 13px; background: rgba(219,123,69,0.19); border: 1px solid rgba(219,123,69,0.28); }
+  .win .did { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--quiet); height: 24px; } .win .did svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .win .did span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .steps { position: relative; height: 52px; } .win .steps .did { position: absolute; left: 0; right: 0; top: 0; } .win .steps .s2 { top: 24px; }
+  .win .fold { margin-bottom: 8px; }
+  .win .a p { margin-top: 10px; } .win .a p:first-child { margin-top: 0; } .win .a b { font-weight: 600; }
+  .win .a .pg { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .win .ask { border-top: 1px solid var(--rule); background: var(--chrome); padding: 13px 14px 10px; }
+  .win .field { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 9px 0 12px; border-radius: 12px; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09); color: var(--quiet); font-size: 14.5px; }
+  .win .field > svg { width: 17px; height: 17px; flex-shrink: 0; } .win .field span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win .send { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.22); color: var(--win); transition: background .2s; } .win .send svg { width: 13px; height: 13px; stroke-width: 2.6; }
+  .win.has-selection .send { background: var(--accent); color: #fff; }
+  .win .foot { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--quiet); padding: 8px 2px 0; white-space: nowrap; }
+  .win .foot .with { color: var(--accent); }
+  .win .key { position: absolute; right: 22px; bottom: 98px; padding: 9px 15px 10px; border-radius: 9px; background: #f4f1ea; color: #16130f; font-size: 13px; font-weight: 600; box-shadow: 0 3px 0 #b9b3a9, 0 10px 24px rgba(0,0,0,0.4); }
+  .win .hand { position: absolute; left: 0; top: 0; width: 20px; height: 26px; z-index: 3; opacity: 0; pointer-events: none; }
+  .win .hand svg { width: 20px; height: 26px; fill: #000; stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
+  .win .hand::after { content: ""; position: absolute; left: -13px; top: -13px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; transform: scale(.3); }
+  .win .hand.click::after { animation: hand-click .45s ease-out; }
+  @keyframes hand-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.25); } }
+
+  /* What comes and goes. `live` is the script's: until it runs, everything is simply there. */
+  .win .picked, .win .key, .win .steps, .win .with { display: none; }
+  .live .picked, .live .key { display: flex; } .live .with { display: inline; }
+  .live .t { opacity: 0; transition: opacity .28s ease, transform .28s ease; } .live .t.in { opacity: 1; }
+  .live .q.t { transform: translateY(8px); } .live .q.t.in { transform: none; }
+  .live .key.t { transform: translateY(6px); } .live .key.t.in { transform: none; } .live .key.t.in.down { transform: translateY(3px); box-shadow: 0 0 0 #b9b3a9, 0 4px 12px rgba(0,0,0,0.4); }
+  .live .steps, .live .fold, .live .a { display: none; } .live .steps.on { display: block; } .live .fold.on { display: flex; } .live .a.on { display: block; }
+  .live .a p { display: none; } .live .a p.on { display: block; } .live .a .w { opacity: 0; transition: opacity .18s; } .live .a .w.in { opacity: 1; }
+  .live .cited { background: transparent; box-shadow: none; } .live .cited.lit { background: #f1bfa3; box-shadow: 0 0 0 2px #f1bfa3; }
+  .live .passage span { transition: background-size .08s linear; }
+  .live .talk, .live .sheets { transition: opacity .35s; } .live .sheets.go { transition: opacity .35s, transform .75s cubic-bezier(.6, 0, .15, 1); } .live.over .talk, .live.over .sheets { opacity: 0; }
+  .demo .hold { position: absolute; right: 2px; top: calc(100% + 12px); padding: 4px 0; font: inherit; font-size: 13px; color: var(--ink-3); background: none; border: 0; cursor: pointer; display: none; }
+  .demo .hold:hover { color: var(--ink); } .live + .hold { display: block; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 1000px) { .win .group.places span:nth-child(n+3), .win .mode { display: none; } }
+  @media (max-width: 760px) {
+    .win { grid-template-columns: minmax(0, 1fr); grid-template-rows: 42px 262px minmax(0, 1fr); height: 700px; border-radius: 14px; font-size: 14.5px; }
+    .win .bar { background: var(--chrome); } .win .group, .win .tabs { display: none; }
+    .win .bar::after { content: "Evolution Strategies"; flex: 1; text-align: center; padding-right: 66px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .win .head { display: none; } .win .chat { border-left: 0; border-top: 1px solid var(--rule); } .win .strip { display: none; }
+    .win .pill-over { bottom: 12px; height: 34px; } .win .talk { padding: 14px 16px 12px; } .win .about { margin-bottom: 10px; } .win .q { margin-bottom: 12px; }
+    .sheet { padding: 26px 20px 46px; margin: 0 0 6px; font-size: 13.5px; } .sheet .between { height: 150px; }
+  }
+
+  /* ── Image break: a detail of The Astronomer ────── */
   .break {
     position: relative; min-height: 78svh; color: var(--chalk); display: flex; align-items: flex-end;
-    /* The Geographer when geographer.jpg is present (then credit it below); otherwise a detail
-       of The Astronomer (the globe and the hand) shows through, since a missing image layer
-       paints nothing. */
-    background:
-      url("geographer.jpg") center 35% / cover no-repeat,
-      url("astronomer.jpg") 42% 38% / 190% auto no-repeat,
-      var(--night-2);
+    background: var(--night-2); overflow: hidden;
     padding: 0;
   }
-  .break::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,12,11,0.1), rgba(13,12,11,0.75)); }
-  .break .wrap { position: relative; padding-bottom: 48px; padding-top: 48px; }
+  .break .art { object-position: 42% 34%; transform: scale(1.9); transform-origin: 40% 36%; }
+  .break::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(13,12,11,0.1), rgba(13,12,11,0.75)); }
+  .break .wrap { position: relative; z-index: 2; padding-bottom: 48px; padding-top: 48px; }
   .break .statement { max-width: 14ch; }
 
   /* ── Privacy ────────────────────────────────────── */
@@ -222,15 +277,24 @@
   footer a:hover { color: var(--chalk); }
 
   @media (max-width: 900px) {
-    .two, .features, .steps, .grid2 { grid-template-columns: 1fr; }
+    .two, .features, .grid2 { grid-template-columns: 1fr; }
     nav .links a:not(.pill) { display: none; }
     .credit { position: static; text-align: left; margin-top: 18px; }
   }
+  @media (max-width: 760px) {
+    .plans thead tr { display: block; padding-bottom: 14px; } .plans thead th { display: block; padding: 0; } .plans thead th + th { display: none; }
+    .plans tbody tr { display: block; padding: 20px 0 22px; }
+    .plans tbody th, .plans td, .plans td:last-child { display: block; width: auto; padding: 0; }
+    .plans tbody th { margin-bottom: 12px; font-size: 32px; } .plans td + td { margin-top: 6px; }
+  }
+  /* On a phone or a tablet the app can't be installed: the button passes the link on instead. */
+  .handheld #nav-dl { display: none; }
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <img class="art" src="astronomer-1600.webp" srcset="astronomer-900.webp 900w, astronomer-1600.webp 1600w, astronomer-2200.webp 2200w" sizes="max(100vw, 88svh)" alt="" fetchpriority="high" />
   <nav>
     <a class="brand" href="#">internalize.</a>
     <div class="links">
@@ -243,13 +307,13 @@
   </nav>
   <div class="wrap">
     <h1 class="display">don't just read.<br />internalize.</h1>
-    <p class="sub">A native Mac reader where you converse with what you're reading. The AI reads the document itself and cites the page. Built on Codex, Claude Code and Google's Antigravity CLI, so it runs on the ChatGPT, Claude or Google AI plan you already pay&nbsp;for.</p>
+    <p class="sub">A native Mac reader where you converse with what you're reading. The AI reads the document itself and cites the page. Built on Codex, Claude Code and Google's Antigravity CLI, so it runs on the ChatGPT, Claude or Google AI plan you already&nbsp;have.</p>
     <div class="cta">
       <a class="pill light" id="dl-btn" href="https://github.com/seyeint/internalize-releases/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        download for macOS
+        <span class="label">download for macOS</span>
       </a>
-      <a class="pill ghost" href="https://github.com/seyeint/internalize-releases">view on github</a>
+      <a class="pill ghost" href="#demo">see it in use</a>
     </div>
     <p class="meta" id="dl-meta">free · macOS 15+ · Apple Silicon &amp; Intel · signed &amp; notarized by Apple</p>
     <p class="credit">Johannes Vermeer, <em>The Astronomer</em>, 1668 · Musée du Louvre</p>
@@ -263,31 +327,85 @@
       <h2 class="statement">conversations with what you're reading.</h2>
       <p class="lead">Ask anything about the document, or select a passage and press Return to have it explained. The model looks up the pages your question needs and cites them; when a reply says “p. 12”, you click it and you're there.</p>
     </div>
-    <div class="shot"><img src="screenshot-reading.png" alt="Internalize: a PDF beside a conversation about it" loading="lazy" /></div>
+    <figure class="demo" id="demo">
+      <figcaption class="sr">A line of a paper is selected and Return is pressed. The model reads pages 3 and 4, explains the line in plain words and cites page 4. A click on the citation turns the paper to page 4 and lights the exact words.</figcaption>
+      <div class="win" aria-hidden="true">
+        <div class="bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="group places">
+            <span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></span>
+            <span><svg class="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.4h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Machine Learning</span>
+            <span><svg viewBox="0 0 24 24"><path d="M5.6 5.6A9 9 0 1 0 12 3v4"/><path d="m12 12-3.5-3.5"/></svg>Focus</span>
+          </div>
+          <div class="group mode"><span><svg viewBox="0 0 24 24"><path d="m3 18 5-12 5 12M4.8 14h6.4M18 5v14M16 4c1.4 0 2 .6 2 1.4C18 4.6 18.6 4 20 4M16 20c1.4 0 2-.6 2-1.4 0 .8.6 1.4 2 1.4"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke-dasharray="3 2.6"/></svg></span></div>
+          <div class="group right"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span></div>
+        </div>
+        <div class="tabs"><span class="tab">Evolution Strategies at Scale: A Gradient-Free Route</span></div>
+        <div class="head"><b>Evolution Strategies, Explained</b><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5v9h14v-9h-2"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4zM12 8v5M9.5 10.5h5"/></svg></div>
+        <div class="page">
+          <div class="sheets">
+            <div class="sheet">
+              <h4>Evolution Strategies at Scale: A Gradient-Free Route to Fine-Tuning Language Models</h4>
+              <p class="by">Ren Tanaka · Sade Abiodun · Léa Moreau<em>Laboratory for Machine Learning, Zürich</em></p>
+              <p class="abs" style="text-indent:0"><b>Abstract.</b> We fine-tune language models with evolution strategies instead of gradients. With populations of a few hundred and a shared random seed, the method matches reinforcement learning on reasoning tasks while using a fraction of the memory.</p>
+              <h5><span>1</span>Introduction</h5>
+              <p>Fine-tuning by gradient descent needs memory for the gradients and the optimizer state. <span class="passage">Evolution strategies need neither: they perturb the weights, score each perturbation, and move toward the better ones.</span></p>
+              <p>We show that this old idea scales to models with billions of parameters, and that it is unusually robust to the reward hacking that troubles reinforcement learning.</p>
+              <p>The method is simple to state. A population of copies of the model is drawn around the current weights, each is run on the same questions, and the weights take a step toward the copies that scored best.</p>
+              <div class="folio">1</div>
+            </div>
+            <div class="sheet"><div class="between"></div><div class="folio">2</div></div>
+            <div class="sheet"><div class="between"></div><div class="folio">3</div></div>
+            <div class="sheet">
+              <h5 style="margin-top:0"><span>4</span>Results</h5>
+              <p>We compare the two methods on four tasks, with the same base model and the same number of samples (Figure 2).</p>
+              <svg viewBox="0 0 520 190">
+                <g fill="#b9b4ad"><rect x="62" y="82" width="38" height="78"/><rect x="180" y="57" width="38" height="103"/><rect x="298" y="93" width="38" height="67"/><rect x="416" y="36" width="38" height="124"/></g>
+                <g fill="#3a3632"><rect x="103" y="73" width="38" height="87"/><rect x="221" y="40" width="38" height="120"/><rect x="339" y="87" width="38" height="73"/><rect x="457" y="34" width="38" height="126"/></g>
+                <path d="M36 160h474" stroke="#16130f" stroke-width="1.2"/>
+                <g fill="#16130f" text-anchor="middle"><text x="101" y="180">Countdown</text><text x="219" y="180">Math</text><text x="337" y="180">Chemistry</text><text x="455" y="180">BoolQ</text><text x="199" y="50" font-size="11.5">68.8</text><text x="240" y="33" font-size="11.5">74.0</text></g>
+              </svg>
+              <p class="cap" style="text-indent:0">Figure 2: Accuracy on the four tasks (%), with evolution strategies (dark) and with GRPO (light).</p>
+              <p style="text-indent:0"><span class="cited">The gap is widest on Math, where evolution strategies reach 74.0% against 68.8% for GRPO.</span> The order holds across seeds, and the runs differ less from one another.</p>
+              <p>Memory tells the same story from the other side. With no gradients and no optimizer state to hold, a run fits where reinforcement learning does not.</p>
+              <div class="folio">4</div>
+            </div>
+            <div class="sheet"><div class="between"></div><div class="folio">5</div></div>
+          </div>
+          <div class="pill-over picked t"><span><svg viewBox="0 0 24 24"><path d="m3 18 5-12 5 12M4.8 14h6.4M18 5v14"/></svg>Selection</span><span>Ask</span><span>Highlight</span></div>
+          <div class="pill-over back t"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg>Back to p. 1</div>
+          <div class="strip"><u></u><span class="where">Page 4 of 9</span></div>
+        </div>
+        <div class="chat">
+          <div class="talk">
+            <div class="about t"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Evolution strategies need neither: they perturb the weights</span></div>
+            <div class="q t">Explain this passage.</div>
+            <div class="steps"><div class="did s1 t"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Searching the document for “perturbation”…</span></div><div class="did s2 t"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span>Reading pages 3 to 4…</span></div></div>
+            <div class="did fold t"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span>Read pages 3 to 4 · 2 steps ›</span></div>
+            <div class="a">
+              <p>Instead of computing gradients, it makes many slightly changed copies of the model, scores each one, and moves the weights toward the copies that did best.</p>
+              <p>With no gradients to store, it needs far less memory. It helps most on <b>Math</b>: 74.0% against 68.8% <span class="w pg">(p.&nbsp;4)</span></p>
+            </div>
+          </div>
+          <div class="ask">
+            <div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><span class="hint">Ask about this document</span><i class="send"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11 12 5.5l5.5 5.5"/></svg></i></div>
+            <div class="foot"><span>✧ ChatGPT, Claude or Gemini</span><span class="with t">Selection included</span></div>
+          </div>
+          <div class="key t">return ↩</div>
+        </div>
+        <div class="hand"><svg viewBox="0 0 20 26"><path d="M2 1.5v18.2l4.5-4.1 3 7 3.2-1.4-3-6.8h6.1z"/></svg></div>
+      </div>
+      <button class="hold" type="button">pause</button>
+    </figure>
   </div>
 </section>
 
 <section class="on-night" id="features">
   <div class="wrap">
     <p class="eyebrow">the reading tool, not a chatbot with a file picker</p>
-    <div class="demo-wrap">
-      <div>
-        <h2 class="statement">it reads before it answers.</h2>
-        <p class="lead" style="margin-top:22px">The model has the document's table of contents and three tools: search its text, read its pages, and look at a page as it's printed, figures and tables included. It looks up what your question needs and cites the exact words; a click on a citation lands on them. Every step shows in the conversation. A short paper travels whole; a long book is read on demand.</p>
-      </div>
-      <div class="demo" aria-label="A question being answered: the model searches the document, reads two pages, and replies with page citations">
-        <div class="q">Which four tasks does the paper compare, and where does ES win by the most?</div>
-        <div class="steps">
-          <div class="step s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Searching the document for “four tasks”<span class="dots"></span></span></div>
-          <div class="step s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Reading pages 3 to 4<span class="dots"></span></span></div>
-        </div>
-        <div class="fold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Read pages 3 to 4 · 2 steps</span><span class="chev">›</span></div>
-        <div class="a">
-          <p class="l1">The four tasks are <b>Countdown</b>, <b>Math</b>, <b>SciKnowEval Chemistry</b> and <b>BoolQ</b> <span class="pg">(p.&nbsp;3)</span>.</p>
-          <p class="l2">ES beats GRPO by the largest margin on <b>Math</b>: 74.0% vs 68.8%, a <b>5.2 point</b> lead <span class="pg">(p.&nbsp;4)</span>.</p>
-        </div>
-        <div class="bar"><span class="ring"></span><span>GPT-6 Sol · Low</span></div>
-      </div>
+    <div class="two">
+      <h2 class="statement">it reads before it answers.</h2>
+      <p class="lead">The model has the document's table of contents and three tools: search its text, read its pages, and look at a page as it's printed, figures and tables included. It looks up what your question needs and cites the exact words; a click on a citation lands on them. Every step shows in the conversation. A short paper travels whole; a long book is read on demand.</p>
     </div>
     <div class="features">
       <div class="feature">
@@ -314,19 +432,24 @@
   <div class="wrap">
     <p class="eyebrow">how it works</p>
     <div class="two">
-      <h2 class="statement">runs on the plan you already pay for.</h2>
+      <h2 class="statement">runs on the plan you already have.</h2>
       <p class="lead">Internalize contains no AI of its own. It drives Codex, the agent inside OpenAI's ChatGPT app, Anthropic's Claude Code, or Google's Antigravity CLI for Gemini, on your Mac and on your account. That's why it's free.</p>
     </div>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h4>bring your plan</h4><p>Internalize answers through the <a href="https://learn.chatgpt.com/codex/app">ChatGPT app for Mac</a>, <a href="https://code.claude.com/docs/en/setup">Claude Code</a> or Google's <a href="https://antigravity.google/docs/getting-started">Antigravity CLI</a>, which it installs for you. You sign in once, on OpenAI's, Anthropic's or Google's own page.</p></div>
-      <div class="step"><div class="n">02</div><h4>download internalize</h4><p>Open the DMG, drag to Applications, launch. Signed and notarized, no warnings, no setup, and it updates itself from then on.</p></div>
-      <div class="step"><div class="n">03</div><h4>read deeper</h4><p>Drop a PDF on the welcome screen, select anything, and ask. Your documents, annotations, and conversations persist in projects, locally.</p></div>
-    </div>
-    <div class="shot"><img src="screenshot-hub.jpg" alt="The project hub: every project as a card wearing its document's title page" loading="lazy" /></div>
+    <table class="plans">
+      <thead><tr><th scope="col">pick one, or use all three</th><th scope="col">your plan</th><th scope="col">on your mac</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">chatgpt</th><td data-label="your plan">Your ChatGPT plan.</td><td data-label="on your mac">The <a href="https://learn.chatgpt.com/codex/app">ChatGPT app for Mac</a>. Codex comes inside it.</td></tr>
+        <tr><th scope="row">claude</th><td data-label="your plan">Any paid Claude plan.</td><td data-label="on your mac"><a href="https://code.claude.com/docs/en/setup">Claude Code</a>. Open the Code tab in the Claude app once, and it's there.</td></tr>
+        <tr><th scope="row">gemini</th><td data-label="your plan">A personal Google account. <b>The free plan works.</b></td><td data-label="on your mac">Nothing to get first. Internalize installs Google's <a href="https://antigravity.google/docs/getting-started">Antigravity CLI</a> for you.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead then">Then open the DMG, drag Internalize to Applications, sign in once on OpenAI's, Anthropic's or Google's own page, and drop in a PDF. It's signed and notarized by Apple, and updates itself from then on.</p>
+    <img class="shot" src="hub.webp" width="1600" height="808" alt="The project hub: every project as a card wearing its document's title page" loading="lazy" />
   </div>
 </section>
 
 <section class="break" aria-label="Johannes Vermeer, The Astronomer (detail)">
+  <img class="art" src="astronomer-1600.webp" srcset="astronomer-900.webp 900w, astronomer-1600.webp 1600w, astronomer-2200.webp 2200w" sizes="190vw" alt="" loading="lazy" />
   <div class="wrap">
     <h2 class="statement">the tools of understanding, updated.</h2>
     <p class="credit">Johannes Vermeer, <em>The Astronomer</em> (detail), 1668 · Musée du Louvre</p>
@@ -401,11 +524,11 @@
     <div class="cta">
       <a class="pill light" id="dl-btn-2" href="https://github.com/seyeint/internalize-releases/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        download internalize
+        <span class="label">download internalize</span>
       </a>
       <a class="pill ghost" href="https://ko-fi.com/internalize">support ☕</a>
     </div>
-    <p class="meta">free · native · private · on the plan you already pay for</p>
+    <p class="meta">free · native · private · on the plan you already have</p>
   </div>
 </section>
 
@@ -413,6 +536,7 @@
   <div class="wrap">
     <div>internalize · made by <a href="https://github.com/seyeint">taste</a> · not affiliated with or endorsed by OpenAI, Anthropic, Google, Apple or Jane Street</div>
     <div class="flinks">
+      <a href="https://github.com/seyeint/internalize-releases">github</a>
       <a href="https://github.com/seyeint/internalize-releases/releases">releases</a>
       <a href="https://github.com/seyeint/internalize-releases/issues">issues</a>
       <a href="https://ko-fi.com/internalize">support</a>
@@ -423,6 +547,7 @@
 <script>
   // Resolve the latest DMG so the button downloads in one click and the caption stays
   // current, so the site never needs editing per release. Falls back to the releases page.
+  const handheld = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   (async () => {
     try {
       const r = await fetch("https://api.github.com/repos/seyeint/internalize-releases/releases/latest");
@@ -430,7 +555,7 @@
       const rel = await r.json();
       const dmg = (rel.assets || []).find(a => a.name.endsWith(".dmg"));
       if (!dmg) return;
-      for (const id of ["dl-btn", "dl-btn-2", "nav-dl"]) {
+      if (!handheld) for (const id of ["dl-btn", "dl-btn-2", "nav-dl"]) {
         const el = document.getElementById(id);
         if (el) el.href = dmg.browser_download_url;
       }
@@ -438,6 +563,114 @@
       document.getElementById("dl-meta").textContent =
         `${rel.tag_name} · ${mb} MB · free · macOS 15+ · Apple Silicon & Intel · signed & notarized by Apple`;
     } catch (_) { /* fallback links already point at the releases page */ }
+  })();
+
+  // A phone can't run a Mac app: there, the buttons send the page to the reader's Mac (or anyone).
+  if (handheld) {
+    document.documentElement.classList.add("handheld");
+    for (const id of ["dl-btn", "dl-btn-2"]) {
+      const button = document.getElementById(id), label = button.querySelector(".label");
+      label.textContent = "send it to your mac";
+      button.querySelector("svg").innerHTML = '<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/>';
+      button.addEventListener("click", async event => {
+        event.preventDefault();
+        const page = { title: "Internalize", text: "A native Mac PDF reader you can talk to", url: "https://getinternalize.com/" };
+        if (navigator.share) { try { await navigator.share(page); } catch { /* put away */ } return; }
+        try { await navigator.clipboard.writeText(page.url); label.textContent = "link copied"; } catch { label.textContent = "getinternalize.com"; }
+      });
+    }
+  }
+
+  // The demo, once through: a line is selected, Return is pressed, the model looks things up and
+  // answers, and a click on "p. 4" lands on the words. It waits while it's out of view or paused.
+  (() => {
+    const win = document.querySelector("#demo .win"), hold = document.querySelector("#demo .hold");
+    const $ = s => win.querySelector(s), all = s => [...win.querySelectorAll(s)];
+    const page = $(".page"), sheets = $(".sheets"), talk = $(".talk"), hand = $(".hand"), passage = $(".passage"), cited = $(".cited");
+    // Move the sheets so that `el` shows `part` of the way down.
+    const turnTo = (el, part, glide) => {
+      const down = el.getBoundingClientRect().top - sheets.getBoundingClientRect().top;
+      sheets.classList.toggle("go", glide);
+      sheets.style.transform = `translateY(${Math.round(Math.min(0, page.clientHeight * part - down))}px)`;
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { turnTo(cited, 0.5, false); talk.scrollTop = 999; return; }
+
+    // Each word with the space after it, so a selection has no gaps.
+    const words = el => [...el.childNodes].flatMap(node => {
+      if (node.nodeType !== 3) return node.classList.contains("w") ? [node] : words(node);
+      const spans = (node.textContent.match(/\S+\s*/g) || []).map(text => Object.assign(document.createElement("span"), { className: "w", textContent: text }));
+      node.replaceWith(...spans);
+      return spans;
+    });
+    const line = words(passage), answer = all(".a p").map(p => [p, words(p)]);
+    const show = (...parts) => parts.forEach(s => $(s).classList.add("in")), hide = (...parts) => parts.forEach(s => $(s).classList.remove("in"));
+    const say = (hint, where, read) => { $(".hint").textContent = hint; if (where) { $(".where").textContent = where; $(".strip u").style.setProperty("--read", read); } };
+    const point = (el, across, ms) => {
+      const to = el.getBoundingClientRect(), from = win.getBoundingClientRect();
+      hand.style.transition = `transform ${ms}ms cubic-bezier(.45, .05, .25, 1), opacity .25s`;
+      hand.style.transform = `translate(${to.left - from.left + to.width * across}px, ${to.top - from.top + to.height * 0.55}px)`;
+    };
+
+    let run = 0, playing = true, seen = false, late = 0;
+    // What one wait overruns comes off the next, so a slow screen keeps the same pace.
+    const rest = (ms, mine) => new Promise((go, stop) => {
+      let left = ms - late, last = performance.now();
+      const tick = now => {
+        if (mine !== run) return stop();
+        if (playing && seen) left -= Math.max(0, now - last);
+        last = now;
+        if (left > 0) return requestAnimationFrame(tick);
+        late = Math.min(-left, 200); go();
+      };
+      tick(last);
+    });
+    async function once(mine) {
+      const wait = ms => rest(ms, mine);
+      all(".t, .w").forEach(el => el.classList.remove("in", "on", "down"));
+      all(".steps, .fold, .a, .a p").forEach(el => el.classList.remove("on"));
+      cited.classList.remove("lit"); win.classList.remove("over", "has-selection");
+      say("Ask about this document", "Page 1 of 9", "9%");
+      turnTo(passage, page.clientHeight < 300 ? 0.36 : 0.44, false); talk.scrollTop = 0; hand.style.opacity = 0; point(page, 0.82, 0);
+      await wait(700);
+      hand.style.opacity = 1; point(line[0], 0, 750);
+      await wait(900);
+      for (const word of line) { word.classList.add("on"); point(word, 1, 80); await wait(80); }
+      await wait(250);
+      show(".picked", ".with"); win.classList.add("has-selection"); say("Ask, or press Return to have it explained");
+      await wait(1100);
+      show(".key"); await wait(550);
+      $(".key").classList.add("down"); await wait(170);
+      $(".key").classList.remove("down"); hand.style.opacity = 0;
+      hide(".picked", ".with"); win.classList.remove("has-selection"); say("Ask about this document");
+      line.forEach(word => word.classList.remove("on")); show(".about", ".q");
+      await wait(350);
+      hide(".key"); $(".steps").classList.add("on"); show(".s1");
+      await wait(1000);
+      show(".s2"); await wait(1100);
+      $(".steps").classList.remove("on"); $(".fold").classList.add("on"); show(".fold"); $(".a").classList.add("on");
+      for (const [paragraph, said] of answer) {
+        paragraph.classList.add("on"); talk.scrollTop = 999;
+        for (const word of said) { word.classList.add("in"); await wait(42); }
+        await wait(180);
+      }
+      await wait(600);
+      point(page, 0.9, 0); hand.style.opacity = 1; await wait(60);
+      point($(".pg"), 0.5, 800); await wait(950);
+      hand.classList.add("click"); await wait(200);
+      turnTo(cited, 0.5, true); say("Ask about this document", "Page 4 of 9", "42%"); show(".back");
+      await wait(800);
+      hand.classList.remove("click"); cited.classList.add("lit");
+      await wait(5600);
+      win.classList.add("over"); hand.style.opacity = 0;
+      await wait(450);
+    }
+    const start = async () => { const mine = ++run; try { for (;;) await once(mine); } catch { /* another run began */ } };
+    win.classList.add("live");
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }, { threshold: 0.25 }).observe(win);
+    hold.addEventListener("click", () => { playing = !playing; hold.textContent = playing ? "pause" : "play"; });
+    let width = innerWidth, later;
+    addEventListener("resize", () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(later); later = setTimeout(start, 250); });
+    start();
   })();
 </script>
 </body>
