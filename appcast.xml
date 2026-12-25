@@ -4,15 +4,15 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Internalize</title>
         <item>
-            <title>0.11.0</title>
-            <pubDate>Tue, 22 Dec 2026 14:31:16 +0000</pubDate>
-            <sparkle:version>17</sparkle:version>
-            <sparkle:shortVersionString>0.11.0</sparkle:shortVersionString>
+            <title>0.11.1</title>
+            <pubDate>Fri, 25 Dec 2026 19:18:10 +0000</pubDate>
+            <sparkle:version>18</sparkle:version>
+            <sparkle:shortVersionString>0.11.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/seyeint/internalize-releases/releases/download/v0.11.0/Internalize-0.11.0.dmg" length="10500332" type="application/octet-stream" sparkle:edSignature="FQxClT4YLLKyy6Swox7RlhuZMvu2FSr8FtfB1fIDNFlBc2VZDo/pzEy37T3bsy5pyRyeIi/6hUJrqGeWDtU3AA=="></enclosure>
+            <enclosure url="https://github.com/seyeint/internalize-releases/releases/download/v0.11.1/Internalize-0.11.1.dmg" length="10939020" type="application/octet-stream" sparkle:edSignature="XuhGccO78X6u52D4LYQR3Ib9nnHKvsVyVTJ8vREs17wHrCdiBN9wKkljX+eRnCdwdMaQ5dIpXD8fuJnBUvulAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 3O0dDY/7BCgV3THWdmsWFR8vFyrJUl3ygPLUxMiDcy8Kx+EKIH3gpr+viInJEipSa6axGwxdJwGAVbjXvULWDA==
+edSignature: 1jw80SgA/N/cicfV8EZ0ERXjhQcBHCiC+KutebJfP0dZGRKDJ1/Y2WqJ0KBN2g65cGTTck9mpZTmupZcGr/ODQ==
 length: 1064
 -->
